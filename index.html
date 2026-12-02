@@ -513,7 +513,7 @@
   --link-outline: none !important;
 }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lắng — Không gian Gia đình</title>
+<title>Chạm — Không gian Gia đình</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -537,25 +537,94 @@
   body{
     margin:0; height:100%; background:var(--sand); color:var(--ink);
     font-family:'Inter',sans-serif; display:flex; flex-direction:column;
-    transition:background 0.3s ease;
+    position:relative; isolation:isolate;
   }
 
-  /* --- Trang trí nền cho toàn bộ ứng dụng --- */
-  body.bg-sunset{ background:linear-gradient(160deg,#FFE8CC,#FFCBA4 45%,#FFB199 100%); }
-  body.bg-forest{ background:linear-gradient(160deg,#E3EEDB,#C8DFC0 45%,#AACB9E 100%); }
-  body.bg-dreamy{ background:linear-gradient(160deg,#E7E3F7,#D8CDEE 45%,#C9B8E6 100%); }
-  body.bg-paper{ background-color:#F3EBDD; background-image:radial-gradient(circle at 1px 1px, rgba(35,43,43,0.08) 1px, transparent 0); background-size:14px 14px; }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; opacity:0;
+    transition:opacity .7s ease; pointer-events:none;
+    background-size:180% 180%; background-position:0% 50%;
+    animation:bgDrift 16s ease-in-out infinite alternate;
+  }
+  body::after{
+    content:""; position:fixed; inset:0; z-index:-1; opacity:0;
+    transition:opacity .7s ease; pointer-events:none; mix-blend-mode:soft-light;
+    background-image:
+      linear-gradient(120deg, transparent 35%, rgba(255,255,255,.8) 50%, transparent 65%),
+      radial-gradient(circle at 12% 22%, #fff 0 2px, transparent 3px),
+      radial-gradient(circle at 78% 16%, #fff 0 1.6px, transparent 2.6px),
+      radial-gradient(circle at 60% 72%, #fff 0 1.8px, transparent 2.8px),
+      radial-gradient(circle at 30% 85%, #fff 0 1.4px, transparent 2.4px),
+      radial-gradient(circle at 90% 60%, #fff 0 1.6px, transparent 2.6px);
+    background-size:260% 260%, auto, auto, auto, auto, auto;
+    background-repeat:no-repeat;
+    animation:bgShimmerSweep 6.5s linear infinite, bgTwinkle 2.8s ease-in-out infinite alternate;
+  }
+  @keyframes bgDrift{
+    0%{ background-position:0% 30%; }
+    50%{ background-position:100% 70%; }
+    100%{ background-position:30% 100%; }
+  }
+  @keyframes bgShimmerSweep{
+    0%{ background-position:-40% -40%, 0 0,0 0,0 0,0 0,0 0; }
+    100%{ background-position:140% 140%, 0 0,0 0,0 0,0 0,0 0; }
+  }
+  @keyframes bgTwinkle{ 0%{ opacity:.45; } 100%{ opacity:.9; } }
+  body.bg-sunset::before{
+    opacity:1;
+    background:
+      radial-gradient(circle at 14% 18%, rgba(255,201,158,.55), transparent 55%),
+      radial-gradient(circle at 88% 14%, rgba(255,150,120,.4), transparent 50%),
+      radial-gradient(circle at 50% 95%, rgba(255,214,178,.55), transparent 60%),
+      linear-gradient(160deg,#FFF3E4 0%,#FFDCB3 45%,#FFB199 100%);
+  }
+  body.bg-forest::before{
+    opacity:1;
+    background:
+      radial-gradient(circle at 12% 16%, rgba(159,189,150,.5), transparent 55%),
+      radial-gradient(circle at 90% 22%, rgba(127,168,107,.4), transparent 50%),
+      radial-gradient(circle at 50% 95%, rgba(205,227,196,.55), transparent 60%),
+      linear-gradient(160deg,#EFF6E9 0%,#DAEACF 45%,#AACB9E 100%);
+  }
+  body.bg-dreamy::before{
+    opacity:1;
+    background:
+      radial-gradient(circle at 18% 20%, rgba(221,185,245,.45), transparent 55%),
+      radial-gradient(circle at 86% 26%, rgba(155,127,214,.38), transparent 50%),
+      radial-gradient(circle at 50% 92%, rgba(233,224,248,.6), transparent 60%),
+      linear-gradient(160deg,#F3EFFC 0%,#E3D8F4 45%,#C9B8E6 100%);
+  }
+  body.bg-paper::before{
+    opacity:1;
+    background-color:#F6EFE2;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(90,70,40,.1) 1px, transparent 0),
+      linear-gradient(165deg, rgba(255,255,255,.5), rgba(243,235,221,.05));
+    background-size:16px 16px, 100% 100%;
+    animation:none;
+  }
+  body.bg-custom::before{
+    opacity:1;
+    background:var(--custom-gradient, linear-gradient(135deg,#FFD6E8,#A8C9FF));
+  }
+  body.bg-default::before, body.bg-default::after{
+    opacity:0 !important; transition:none !important; animation:none !important;
+  }
+  body.bg-sunset::after, body.bg-forest::after, body.bg-dreamy::after, body.bg-custom::after{
+    opacity:1;
+  }
+  body.bg-custom.bg-no-sparkle::after{ opacity:0; }
   body.bg-sunset header, body.bg-sunset nav,
   body.bg-forest header, body.bg-forest nav,
   body.bg-dreamy header, body.bg-dreamy nav,
-  body.bg-paper header, body.bg-paper nav{
-    background:var(--panel-overlay); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  body.bg-paper header, body.bg-paper nav,
+  body.bg-custom header, body.bg-custom nav{
+    background:var(--panel-overlay); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
   }
-  body.bg-sunset #authOverlay, body.bg-forest #authOverlay, body.bg-dreamy #authOverlay, body.bg-paper #authOverlay{
+  body.bg-sunset #authOverlay, body.bg-forest #authOverlay, body.bg-dreamy #authOverlay, body.bg-paper #authOverlay, body.bg-custom #authOverlay{
     background:transparent;
   }
 
-  /* --- Màn hình Đăng nhập / Không gian gia đình --- */
   #authOverlay{
     position:fixed; top:0; left:0; width:100%; height:100%; background:var(--sand);
     display:flex; align-items:center; justify-content:center; z-index:1000; padding:20px;
@@ -604,7 +673,7 @@
   section{ display:none; padding:20px; max-width:640px; margin:0 auto; width:100%; }
   section.active{ display:block; }
 
-  /* --- Không gian AI Lắng --- */
+  /* --- Không gian AI Chạm --- */
   .listener-picker{ display:flex; gap:8px; overflow-x:auto; padding-bottom:14px; margin-bottom:14px; border-bottom:1px solid var(--line);}
   .listener-chip{
     flex-shrink:0; padding:7px 14px; border-radius:100px; border:1px solid var(--line);
@@ -626,16 +695,89 @@
 
   .chat-log{ display:flex; flex-direction:column; gap:10px; margin-bottom:14px; min-height:180px; }
 
-  .bg-picker{ display:none; gap:10px; align-items:center; padding:4px 2px 14px; }
-  .bg-picker.active{ display:flex; }
-  .bg-swatch{ width:26px; height:26px; border-radius:50%; border:2px solid var(--line); cursor:pointer; padding:0; flex-shrink:0; transition:transform 0.15s ease; }
-  .bg-swatch:hover{ transform:scale(1.1); }
-  .bg-swatch.active{ border-color:var(--teal); box-shadow:0 0 0 2px var(--teal); }
-  .bg-swatch[data-bg="default"]{ background:var(--sand-2); }
-  .bg-swatch[data-bg="sunset"]{ background:linear-gradient(135deg,#FFE8CC,#FF9472); }
-  .bg-swatch[data-bg="forest"]{ background:linear-gradient(135deg,#E3EEDB,#7FA86B); }
-  .bg-swatch[data-bg="dreamy"]{ background:linear-gradient(135deg,#E7E3F7,#9B7FD6); }
-  .bg-swatch[data-bg="paper"]{ background:#F3EBDD; }
+  .bg-picker{
+    display:none; flex-wrap:wrap; gap:12px; align-items:center;
+    padding:10px 12px 16px; margin-bottom:2px; border-radius:14px;
+    background:var(--panel-overlay); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  }
+  .bg-picker.active{ display:flex; animation:bgPickerIn .25s ease; }
+  @keyframes bgPickerIn{ from{ opacity:0; transform:translateY(-4px); } to{ opacity:1; transform:translateY(0); } }
+  .bg-picker-caption{ flex:1 0 100%; font-size:12px; color:var(--teal-2); font-weight:500; }
+  .bg-swatch{
+    width:32px; height:32px; border-radius:50%; border:2px solid var(--white);
+    cursor:pointer; padding:0; flex-shrink:0; position:relative;
+    box-shadow:0 2px 6px rgba(0,0,0,.14), 0 0 0 1px var(--line);
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease;
+  }
+  .bg-swatch:hover{ transform:translateY(-3px) scale(1.08); box-shadow:0 8px 16px rgba(0,0,0,.2), 0 0 0 1px var(--line); }
+  .bg-swatch.active{ box-shadow:0 0 0 3px var(--white), 0 0 0 5px var(--teal), 0 6px 14px rgba(0,0,0,.2); }
+  .bg-swatch.active::after{
+    content:"✓"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:13px; font-weight:700; text-shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+  .bg-swatch[data-bg="default"]{ background:linear-gradient(135deg,var(--white),var(--sand-2)); }
+  .bg-swatch[data-bg="sunset"]{ background:linear-gradient(135deg,#FFE7CB,#FF9D7A); }
+  .bg-swatch[data-bg="forest"]{ background:linear-gradient(135deg,#E1EED6,#7FA86B); }
+  .bg-swatch[data-bg="dreamy"]{ background:linear-gradient(135deg,#ECE3FB,#9B7FD6); }
+  .bg-swatch[data-bg="paper"]{ background:linear-gradient(135deg,#FBF3E3,#E2D2B2); }
+  .bg-picker-current{
+    font-size:12.5px; color:var(--teal); font-weight:600; margin-left:auto;
+    padding:4px 12px; border-radius:100px; background:var(--white); border:1px solid var(--line);
+    transition:all .2s ease;
+  }
+  .bg-swatch[data-bg="custom"]{
+    background:conic-gradient(from 180deg,#FF9A8B,#FFD36E,#8FD19E,#6EC6FF,#B18CFF,#FF8BC6,#FF9A8B);
+    font-size:14px; display:flex; align-items:center; justify-content:center; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.35);
+  }
+
+  .custom-color-panel{
+    display:none; flex-direction:column; gap:14px; padding:16px; margin-bottom:14px;
+    border-radius:16px; background:var(--white); border:1px solid var(--line);
+    box-shadow:0 6px 18px rgba(0,0,0,.08); animation:bgPickerIn .25s ease;
+  }
+  .custom-color-panel.active{ display:flex; }
+  .custom-color-panel h4{ margin:0; font-family:'Fraunces',serif; font-size:15px; color:var(--teal); }
+  .custom-color-panel .ccp-sub{ margin:-8px 0 0; font-size:12px; color:var(--teal-2); }
+  .ccp-stops{ display:flex; gap:12px; flex-wrap:wrap; }
+  .ccp-stop{ flex:1 1 180px; display:flex; flex-direction:column; gap:8px; padding:10px; border-radius:12px; background:var(--sand); border:1px solid var(--line); }
+  .ccp-stop-label{ font-size:12px; font-weight:600; color:var(--teal-2); display:flex; align-items:center; gap:6px; }
+  .ccp-row{ display:flex; align-items:center; gap:8px; }
+  .ccp-row input[type="color"]{
+    width:38px; height:38px; border-radius:50%; border:2px solid var(--white); box-shadow:0 0 0 1px var(--line);
+    padding:0; cursor:pointer; background:none; flex-shrink:0;
+  }
+  .ccp-hex{ flex:1; padding:8px 10px; border-radius:8px; border:1px solid var(--line); background:var(--white); color:var(--ink); font-family:var(--font-mono, monospace); font-size:13px; text-transform:uppercase; }
+  .ccp-hex:focus{ outline:2px solid var(--teal); outline-offset:1px; }
+  .ccp-rgb{ display:flex; gap:6px; }
+  .ccp-rgb label{ flex:1; display:flex; flex-direction:column; gap:2px; font-size:10.5px; color:var(--teal-2); text-align:center; }
+  .ccp-rgb input[type="number"]{
+    width:100%; padding:6px 4px; border-radius:7px; border:1px solid var(--line); background:var(--white);
+    color:var(--ink); font-size:12.5px; text-align:center; font-family:inherit;
+  }
+  .ccp-angle-row{ display:flex; align-items:center; gap:10px; }
+  .ccp-angle-row input[type="range"]{ flex:1; accent-color:var(--teal); }
+  .ccp-angle-val{ font-size:12.5px; color:var(--teal); font-weight:600; min-width:40px; text-align:right; }
+  .ccp-sparkle-toggle{ display:flex; align-items:center; gap:8px; font-size:13px; color:var(--teal-2); cursor:pointer; }
+  .ccp-sparkle-toggle input{ accent-color:var(--coral); width:16px; height:16px; }
+  .ccp-preview{
+    height:54px; border-radius:12px; border:1px solid var(--line); position:relative; overflow:hidden;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);
+  }
+  .ccp-preview::after{
+    content:"✨ Xem trước"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:600; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.45); letter-spacing:.02em;
+  }
+  .ccp-actions{ display:flex; gap:10px; }
+  .ccp-apply-btn{
+    flex:1; padding:11px; border-radius:100px; border:none; background:var(--teal); color:var(--sand);
+    font-size:14px; font-weight:600; cursor:pointer; font-family:inherit; transition:opacity .15s ease;
+  }
+  .ccp-apply-btn:hover{ opacity:.9; }
+  .ccp-random-btn{
+    padding:11px 16px; border-radius:100px; border:1px solid var(--line); background:var(--sand);
+    color:var(--teal); font-size:14px; cursor:pointer; font-family:inherit;
+  }
+  .ccp-random-btn:hover{ border-color:var(--teal); }
 
   .bubble-row{ display:flex; align-items:center; gap:8px; }
   .bubble-row.ai{ align-self:flex-start; max-width:85%; }
@@ -734,7 +876,7 @@
 <!-- MÀN HÌNH ĐĂNG NHẬP & TẠO KHÔNG GIAN GIA ĐÌNH -->
 <div id="authOverlay">
   <div class="auth-card">
-    <h2>Lắng — Gia đình</h2>
+    <h2>Chạm — Gia đình</h2>
     <p>Đăng nhập để kết nối không gian trò chuyện của riêng gia đình bạn</p>
     <form id="authForm">
       <div class="auth-field">
@@ -759,7 +901,7 @@
 </div>
 
 <header>
-  <h1>Lắng <span id="headerFamilyName" style="font-size:13px; font-weight:400; color:var(--teal-2);"></span></h1>
+  <h1>Chạm <span id="headerFamilyName" style="font-size:13px; font-weight:400; color:var(--teal-2);"></span></h1>
   <div class="header-right">
     <span class="user-badge" id="headerUserBadge"></span>
     <button type="button" class="logout-btn" id="logoutBtn" title="Đổi tài khoản">Đăng xuất</button>
@@ -781,11 +923,57 @@
       </div>
     </div>
     <div class="bg-picker" id="bgPicker">
-      <button type="button" class="bg-swatch active" data-bg="default" title="Mặc định"></button>
-      <button type="button" class="bg-swatch" data-bg="sunset" title="Hoàng hôn"></button>
-      <button type="button" class="bg-swatch" data-bg="forest" title="Rừng xanh"></button>
-      <button type="button" class="bg-swatch" data-bg="dreamy" title="Mộng mơ"></button>
-      <button type="button" class="bg-swatch" data-bg="paper" title="Giấy cũ"></button>
+      <span class="bg-picker-caption">🎨 Chọn sắc nền yêu thích</span>
+      <button type="button" class="bg-swatch active" data-bg="default" data-label="Mặc định" title="Mặc định"></button>
+      <button type="button" class="bg-swatch" data-bg="sunset" data-label="Hoàng hôn" title="Hoàng hôn"></button>
+      <button type="button" class="bg-swatch" data-bg="forest" data-label="Rừng xanh" title="Rừng xanh"></button>
+      <button type="button" class="bg-swatch" data-bg="dreamy" data-label="Mộng mơ" title="Mộng mơ"></button>
+      <button type="button" class="bg-swatch" data-bg="paper" data-label="Giấy cũ" title="Giấy cũ"></button>
+      <button type="button" class="bg-swatch" data-bg="custom" data-label="Tự phối màu" title="Tự phối màu lung linh">✦</button>
+      <span class="bg-picker-current" id="bgPickerCurrent">Mặc định</span>
+    </div>
+    <div class="custom-color-panel" id="customColorPanel">
+      <h4>✨ Tự phối màu lung linh</h4>
+      <p class="ccp-sub">Chọn mã màu bằng bảng màu, mã HEX hoặc RGB — rồi phối thành một dải gradient riêng.</p>
+      <div class="ccp-stops">
+        <div class="ccp-stop">
+          <span class="ccp-stop-label">🎨 Màu đầu</span>
+          <div class="ccp-row">
+            <input type="color" id="ccpColor1" value="#FF9ACB">
+            <input type="text" class="ccp-hex" id="ccpHex1" value="#FF9ACB" maxlength="7" placeholder="#RRGGBB">
+          </div>
+          <div class="ccp-rgb">
+            <label>R<input type="number" id="ccpR1" min="0" max="255" value="255"></label>
+            <label>G<input type="number" id="ccpG1" min="0" max="255" value="154"></label>
+            <label>B<input type="number" id="ccpB1" min="0" max="255" value="203"></label>
+          </div>
+        </div>
+        <div class="ccp-stop">
+          <span class="ccp-stop-label">🎨 Màu cuối</span>
+          <div class="ccp-row">
+            <input type="color" id="ccpColor2" value="#6EC6FF">
+            <input type="text" class="ccp-hex" id="ccpHex2" value="#6EC6FF" maxlength="7" placeholder="#RRGGBB">
+          </div>
+          <div class="ccp-rgb">
+            <label>R<input type="number" id="ccpR2" min="0" max="255" value="110"></label>
+            <label>G<input type="number" id="ccpG2" min="0" max="255" value="198"></label>
+            <label>B<input type="number" id="ccpB2" min="0" max="255" value="255"></label>
+          </div>
+        </div>
+      </div>
+      <div class="ccp-angle-row">
+        <span style="font-size:12.5px; color:var(--teal-2);">Góc nghiêng</span>
+        <input type="range" id="ccpAngle" min="0" max="360" value="135">
+        <span class="ccp-angle-val" id="ccpAngleVal">135°</span>
+      </div>
+      <div class="ccp-preview" id="ccpPreview"></div>
+      <label class="ccp-sparkle-toggle">
+        <input type="checkbox" id="ccpSparkle" checked> Hiệu ứng lấp lánh (ánh sáng lướt + sao nhấp nháy)
+      </label>
+      <div class="ccp-actions">
+        <button type="button" class="ccp-random-btn" id="ccpRandomBtn" title="Phối màu ngẫu nhiên">🎲 Ngẫu nhiên</button>
+        <button type="button" class="ccp-apply-btn" id="ccpApplyBtn">🌈 Áp dụng màu này</button>
+      </div>
     </div>
     <div class="chat-log" id="chatLog"></div>
     <div class="chat-input">
@@ -821,7 +1009,7 @@
 </main>
 
 <nav>
-  <button type="button" class="active" data-target="listen"><span class="ic">💬</span>AI Lắng</button>
+  <button type="button" class="active" data-target="listen"><span class="ic">💬</span>AI Chạm</button>
   <button type="button" data-target="journal"><span class="ic">📔</span>Nhật ký</button>
   <button type="button" data-target="community"><span class="ic">🏡</span>Cộng đồng nhà</button>
 </nav>
@@ -1235,17 +1423,17 @@
       gratitude: "Gắn kết yêu thương, nhắn gửi những điều trân trọng."
     };
     const modeOpeners = {
-      checkin: "Hôm nay thế giới của bạn thế nào? Cứ thoải mái chia sẻ với Lắng nhé.",
-      mediator: "Lắng ở đây để nghe bạn trút bỏ mọi muộn phiền hoặc bức bối một cách an toàn và bảo mật.",
+      checkin: "Hôm nay thế giới của bạn thế nào? Cứ thoải mái chia sẻ với Chạm nhé.",
+      mediator: "Chạm ở đây để nghe bạn trút bỏ mọi muộn phiền hoặc bức bối một cách an toàn và bảo mật.",
       gratitude: "Bạn muốn nhắn nhủ điều ấm áp gì đến người thân hôm nay?"
     };
 
     function getDynamicSystemPrompt(mode) {
       const userInfo = currentUser ? `Người đang trò chuyện tên là ${currentUser.name}, có vai trò là ${currentUser.role} trong gia đình.` : '';
       const base = {
-        checkin: `${userInfo} Bạn tên là 'Lắng', trợ lý AI tâm lý gia đình ấm áp, sâu sắc. Hãy đọc kỹ tin nhắn của người dùng, thấu hiểu chính xác tâm trạng và hoàn cảnh của họ, sau đó phản hồi tự nhiên, ngắn gọn (2-3 câu), chân thành, tuyệt đối không dập khuôn, mang lại sự vỗ về và gợi mở tích cực bằng tiếng Việt.`,
-        mediator: `${userInfo} Bạn tên là 'Lắng', chuyên gia hòa giải và thấu cảm gia đình. Hãy lắng nghe câu chuyện cụ thể của người dùng, giúp họ hạ nhiệt cảm xúc, thấu hiểu góc nhìn đa chiều giữa cha mẹ và con cái, đồng thời gợi ý cách chia sẻ nhẹ nhàng, yêu thương bằng tiếng Việt.`,
-        gratitude: `${userInfo} Bạn tên là 'Lắng', trợ lý kết nối yêu thương gia đình. Hãy giúp người dùng chuyển hóa những mong muốn, lời cảm ơn hoặc nhắc nhở dành cho người thân thành những lời nhắn nhủ chân thành, tinh tế và dễ đón nhận bằng tiếng Việt.`
+        checkin: `${userInfo} Bạn tên là 'Chạm', trợ lý AI tâm lý gia đình ấm áp, sâu sắc. Hãy đọc kỹ tin nhắn của người dùng, thấu hiểu chính xác tâm trạng và hoàn cảnh của họ, sau đó phản hồi tự nhiên, ngắn gọn (2-3 câu), chân thành, tuyệt đối không dập khuôn, mang lại sự vỗ về và gợi mở tích cực bằng tiếng Việt.`,
+        mediator: `${userInfo} Bạn tên là 'Chạm', chuyên gia hòa giải và thấu cảm gia đình. Hãy lắng nghe câu chuyện cụ thể của người dùng, giúp họ hạ nhiệt cảm xúc, thấu hiểu góc nhìn đa chiều giữa cha mẹ và con cái, đồng thời gợi ý cách chia sẻ nhẹ nhàng, yêu thương bằng tiếng Việt.`,
+        gratitude: `${userInfo} Bạn tên là 'Chạm', trợ lý kết nối yêu thương gia đình. Hãy giúp người dùng chuyển hóa những mong muốn, lời cảm ơn hoặc nhắc nhở dành cho người thân thành những lời nhắn nhủ chân thành, tinh tế và dễ đón nhận bằng tiếng Việt.`
       };
       return base[mode] || base.checkin;
     }
@@ -1271,7 +1459,7 @@
         });
       }
       if (modeAbortControllers[currentMode]) {
-        addBubble(modeStreamingText[currentMode] || 'Lắng đang suy nghĩ...', 'ai');
+        addBubble(modeStreamingText[currentMode] || 'Chạm đang suy nghĩ...', 'ai');
       }
       if (sendBtn) sendBtn.disabled = Boolean(modeAbortControllers[currentMode]);
       chatLog.scrollTop = chatLog.scrollHeight;
@@ -1307,13 +1495,106 @@
     // ---- Trang trí nền trò chuyện ----
     const bgPickerBtn = document.getElementById('bgPickerBtn');
     const bgPicker = document.getElementById('bgPicker');
+    const customColorPanel = document.getElementById('customColorPanel');
+    const ccpPreview = document.getElementById('ccpPreview');
+    const ccpAngle = document.getElementById('ccpAngle');
+    const ccpAngleVal = document.getElementById('ccpAngleVal');
+    const ccpSparkle = document.getElementById('ccpSparkle');
 
-    function applyChatBg(bgName) {
-      const name = bgName || 'default';
-      document.body.classList.remove('bg-default', 'bg-sunset', 'bg-forest', 'bg-dreamy', 'bg-paper');
+    // ---- Đồng bộ Color picker <-> mã HEX <-> mã RGB cho mỗi điểm màu ----
+    function clamp255(n) { return Math.min(255, Math.max(0, Math.round(Number(n) || 0))); }
+    function hexToRgb(hex) {
+      const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex || '');
+      if (!m) return null;
+      return { r: parseInt(m[1], 16), g: parseInt(m[2], 16), b: parseInt(m[3], 16) };
+    }
+    function rgbToHex(r, g, b) {
+      return '#' + [r, g, b].map(v => clamp255(v).toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+
+    function setupColorStop(idx) {
+      const colorEl = document.getElementById(`ccpColor${idx}`);
+      const hexEl = document.getElementById(`ccpHex${idx}`);
+      const rEl = document.getElementById(`ccpR${idx}`);
+      const gEl = document.getElementById(`ccpG${idx}`);
+      const bEl = document.getElementById(`ccpB${idx}`);
+      if (!colorEl || !hexEl || !rEl || !gEl || !bEl) return;
+
+      function fromHex(hex, triggerEl) {
+        const rgb = hexToRgb(hex);
+        if (!rgb) return;
+        const upperHex = rgbToHex(rgb.r, rgb.g, rgb.b);
+        if (triggerEl !== colorEl) colorEl.value = upperHex;
+        if (triggerEl !== hexEl) hexEl.value = upperHex;
+        if (triggerEl !== rEl) rEl.value = rgb.r;
+        if (triggerEl !== gEl) gEl.value = rgb.g;
+        if (triggerEl !== bEl) bEl.value = rgb.b;
+        updateCcpPreview();
+      }
+      function fromRgb(triggerEl) {
+        const hex = rgbToHex(rEl.value, gEl.value, bEl.value);
+        fromHex(hex, triggerEl);
+      }
+
+      colorEl.addEventListener('input', () => fromHex(colorEl.value, colorEl));
+      hexEl.addEventListener('input', () => {
+        if (/^#?[0-9a-fA-F]{6}$/.test(hexEl.value)) fromHex(hexEl.value, hexEl);
+      });
+      [rEl, gEl, bEl].forEach(el => el.addEventListener('input', () => fromRgb(el)));
+
+      return { setHex: (hex) => fromHex(hex, null) };
+    }
+
+    const ccpStop1 = setupColorStop(1);
+    const ccpStop2 = setupColorStop(2);
+
+    function buildCustomGradientCss() {
+      const hex1 = document.getElementById('ccpHex1')?.value || '#FF9ACB';
+      const hex2 = document.getElementById('ccpHex2')?.value || '#6EC6FF';
+      const angle = ccpAngle?.value || 135;
+      return `linear-gradient(${angle}deg, ${hex1} 0%, ${hex2} 100%)`;
+    }
+
+    function updateCcpPreview() {
+      if (ccpPreview) ccpPreview.style.background = buildCustomGradientCss();
+      if (ccpAngleVal && ccpAngle) ccpAngleVal.textContent = ccpAngle.value + '°';
+    }
+    if (ccpAngle) ccpAngle.addEventListener('input', updateCcpPreview);
+    updateCcpPreview();
+
+    const ccpRandomBtn = document.getElementById('ccpRandomBtn');
+    if (ccpRandomBtn) {
+      ccpRandomBtn.addEventListener('click', () => {
+        const rndHex = () => '#' + Array.from({ length: 3 }, () => clamp255(60 + Math.random() * 195).toString(16).padStart(2, '0')).join('').toUpperCase();
+        ccpStop1?.setHex(rndHex());
+        ccpStop2?.setHex(rndHex());
+        if (ccpAngle) { ccpAngle.value = Math.round(Math.random() * 360); updateCcpPreview(); }
+      });
+    }
+
+    function applyChatBg(bgData) {
+      const isCustom = bgData && typeof bgData === 'object' && bgData.type === 'custom';
+      const name = isCustom ? 'custom' : (bgData || 'default');
+      document.body.classList.remove('bg-default', 'bg-sunset', 'bg-forest', 'bg-dreamy', 'bg-paper', 'bg-custom', 'bg-no-sparkle');
       document.body.classList.add('bg-' + name);
+
+      if (isCustom) {
+        document.body.style.setProperty('--custom-gradient', bgData.css || buildCustomGradientCss());
+        if (bgData.sparkle === false) document.body.classList.add('bg-no-sparkle');
+        // Đồng bộ lại bảng tùy chỉnh với giá trị đã lưu
+        if (bgData.hex1) ccpStop1?.setHex(bgData.hex1);
+        if (bgData.hex2) ccpStop2?.setHex(bgData.hex2);
+        if (bgData.angle != null && ccpAngle) { ccpAngle.value = bgData.angle; updateCcpPreview(); }
+        if (ccpSparkle) ccpSparkle.checked = bgData.sparkle !== false;
+      }
+
+      const bgPickerCurrent = document.getElementById('bgPickerCurrent');
       document.querySelectorAll('.bg-swatch').forEach(swatch => {
-        swatch.classList.toggle('active', swatch.dataset.bg === name);
+        const isActive = swatch.dataset.bg === name;
+        swatch.classList.toggle('active', isActive);
+        if (isActive && bgPickerCurrent) {
+          bgPickerCurrent.textContent = swatch.dataset.label || 'Mặc định';
+        }
       });
     }
 
@@ -1326,10 +1607,33 @@
     document.querySelectorAll('.bg-swatch').forEach(swatch => {
       swatch.addEventListener('click', () => {
         const bg = swatch.dataset.bg;
+        if (bg === 'custom') {
+          const nowOpen = !customColorPanel?.classList.contains('active');
+          customColorPanel?.classList.toggle('active', nowOpen);
+          if (nowOpen) {
+            document.querySelectorAll('.bg-swatch').forEach(s => s.classList.toggle('active', s.dataset.bg === 'custom'));
+          }
+          return;
+        }
+        customColorPanel?.classList.remove('active');
         applyChatBg(bg);
         if (currentUser && CHAT_BG_KEY) saveToStorage(CHAT_BG_KEY, bg);
       });
     });
+
+    const ccpApplyBtn = document.getElementById('ccpApplyBtn');
+    if (ccpApplyBtn) {
+      ccpApplyBtn.addEventListener('click', () => {
+        const hex1 = document.getElementById('ccpHex1').value;
+        const hex2 = document.getElementById('ccpHex2').value;
+        const angle = Number(ccpAngle.value);
+        const sparkle = !!ccpSparkle?.checked;
+        const custom = { type: 'custom', css: buildCustomGradientCss(), hex1, hex2, angle, sparkle };
+        applyChatBg(custom);
+        if (currentUser && CHAT_BG_KEY) saveToStorage(CHAT_BG_KEY, custom);
+        customColorPanel.classList.remove('active');
+      });
+    }
 
     function addBubble(text, who, errorDetail = null) {
       if (!chatLog) return;
@@ -1461,7 +1765,7 @@
       saveChatHistories();
 
       modeStreamingText[activeMode] = '';
-      const loadingObj = addBubble('Lắng đang suy nghĩ...', 'ai');
+      const loadingObj = addBubble('Chạm đang suy nghĩ...', 'ai');
       const controller = new AbortController();
       modeAbortControllers[activeMode] = controller;
 
@@ -1485,7 +1789,7 @@
         if (error.name === 'AbortError' || error.message === 'ABORTED_BY_USER') return;
 
         const errDetail = error.message || 'Lỗi kết nối.';
-        const fallbackText = `Lắng đã nhận được chia sẻ của bạn. Đã có lỗi xảy ra khi kết nối tới AI: ${errDetail}. Bạn vui lòng kiểm tra lại API Key hoặc mạng internet rồi thử lại nhé!`;
+        const fallbackText = `Chạm đã nhận được chia sẻ của bạn. Đã có lỗi xảy ra khi kết nối tới AI: ${errDetail}. Bạn vui lòng kiểm tra lại API Key hoặc mạng internet rồi thử lại nhé!`;
 
         chatHistories[activeMode].push({ role: 'model', text: fallbackText, error: errDetail });
         saveChatHistories();
